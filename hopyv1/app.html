@@ -1297,5 +1297,8 @@ exitNavMode = function() { hopyExitBase(); ["hopy-guide-top", "hopy-eta", "hopy-
 var hopyOnPosBase = hopyOnPos;
 hopyOnPos = function(pos) { hopyOnPosBase(pos); var sp = document.getElementById("hopy-speed-val"); if (sp) { sp.textContent = (pos.coords.speed != null && !isNaN(pos.coords.speed)) ? Math.round(pos.coords.speed * 3.6) : "--"; } if (hopyNav.active) { hopyUpdateGuide([pos.coords.latitude, pos.coords.longitude]); if (hopyNav.follow && typeof map !== "undefined" && map) { hopyNav.programmatic = true; map.panBy([0, Math.round(map.getSize().y * 0.22)], { animate: false }); setTimeout(function() { hopyNav.programmatic = false; }, 120); } } };
 </script>
+<script>
+(function() { var st = document.createElement("style"); st.textContent = "#hopy-speed{bottom:238px!important} #hopy-recenter{bottom:238px!important} .leaflet-control-attribution{margin-bottom:118px!important}"; document.head.appendChild(st); })();
+</script>
 </body>
 </html>
