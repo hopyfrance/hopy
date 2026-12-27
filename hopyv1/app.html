@@ -583,7 +583,7 @@
         trips: 0,
         depart: t.depart,
         dest: t.arrivee,
-        time: t.date || 'Aujourd'hui',
+        time: t.date || "Aujourd'hui",
         places: parseInt(t.places) || 2,
       }));
       realPassengers = data.filter(t => t.mode === 'passenger').map(t => ({
@@ -594,7 +594,7 @@
         trips: 0,
         depart: t.depart,
         dest: t.arrivee,
-        time: t.date || 'Aujourd'hui',
+        time: t.date || "Aujourd'hui",
         passengers: parseInt(t.places) || 1,
       }));
       // Mettre à jour le compteur du bouton proximité
