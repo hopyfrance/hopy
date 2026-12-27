@@ -1270,5 +1270,8 @@ mainAction = async function() { var wasDriver = currentMode === "driver"; var de
 var hopyRenderBase = renderHoppers;
 renderHoppers = function() { hopyRenderBase(); var wanted = currentMode === "driver" ? realPassengers : realDrivers; document.querySelectorAll("#hopper-list .hopper-item").forEach(function(card, i) { var t = wanted[i]; if (!t) { return; } var b = document.createElement("button"); b.type = "button"; b.textContent = "🧭 Y aller"; b.style.cssText = "margin-left:auto;background:#1D6A35;color:#fff;border:0;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer"; b.addEventListener("click", function(ev) { ev.stopPropagation(); enterNavMode(t); }); card.appendChild(b); }); };
 </script>
+<script>
+(function() { var st = document.createElement("style"); st.textContent = "body.hopy-nav .bottom-panel{height:0!important;min-height:0!important;padding:0!important;overflow:hidden!important} .bottom-panel{transition:height .35s ease,padding .35s ease} .hopper-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #eee;border-radius:16px;margin-bottom:10px;background:#fff;cursor:pointer}"; document.head.appendChild(st); })();
+</script>
 </body>
 </html>
