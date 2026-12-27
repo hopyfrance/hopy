@@ -1361,3 +1361,119 @@ setTimeout(hopyAuthInit,400);
 <script>
 (function(){if(location.search.indexOf("reset=1")>=0){try{localStorage.removeItem("hopy_session");}catch(e){}hopySession=null;}var st=document.createElement("style");st.textContent=".ob-label{display:block;font-size:13px;font-weight:800;color:#555;margin:12px 0 6px}.ob-input{width:100%;padding:15px;border:1.5px solid #ddd;border-radius:14px;font-family:Nunito,sans-serif;font-size:16px;background:#fff;outline:none;margin-bottom:4px}.ob-input:focus{border-color:#27ae60}";document.head.appendChild(st);var modal=document.querySelector("#profile-modal .modal");if(modal&&!document.getElementById("hopy-logout")){var b=document.createElement("button");b.id="hopy-logout";b.textContent="Se déconnecter";b.style.cssText="display:block;width:calc(100% - 32px);margin:18px auto;padding:15px;border-radius:16px;border:1.5px solid #f2b8b5;background:#fff;color:#b3261e;font-weight:800;font-size:15.5px;font-family:Nunito,sans-serif";b.onclick=async function(){try{if(hopySession){await fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:hopyAuthHeaders(hopySession.access_token)});}}catch(e){}hopySaveSession(null);try{localStorage.removeItem("hopy_user");}catch(e){}location.href="app.html?reset=1";};modal.appendChild(b);}})();
 </script>
+
+<!-- Fix 2: ecrans d'accueil --><style>
+#hopy-welcome{position:fixed;inset:0;z-index:99999;background:#ffffff;overflow-y:auto;font-family:inherit;color:#123524}
+#hopy-welcome .hw-wrap{max-width:480px;margin:0 auto;padding-bottom:32px}
+#hopy-welcome .hw-head{background:#14532d;border-radius:0 0 28px 28px;padding:18px 20px 8px;text-align:center}
+#hopy-welcome .hw-head img{width:200px;max-width:72%;height:auto;display:block;margin:0 auto;border-radius:18px}
+#hopy-welcome .hw-body{padding:24px 22px 0;text-align:center}
+#hopy-welcome h1{font-size:30px;line-height:1.15;margin:0 0 10px;color:#14532d}
+#hopy-welcome .hw-sub{font-size:16px;line-height:1.45;color:#3d5a48;margin:0 0 24px}
+#hopy-welcome .hw-btn{display:block;width:100%;border-radius:16px;padding:17px 16px;font-size:17px;font-weight:700;cursor:pointer;margin:0 0 14px;font-family:inherit}
+#hopy-welcome .hw-btn small{display:block;font-size:13px;font-weight:400;margin-top:3px;opacity:.92}
+#hopy-welcome .hw-primary{background:#1d6a35;color:#ffffff;border:2px solid #1d6a35}
+#hopy-welcome .hw-secondary{background:#ffffff;color:#1d6a35;border:2px solid #1d6a35}
+#hopy-welcome .hw-reassure{background:#e9f6ee;color:#14532d;border-radius:14px;padding:13px 14px;font-size:14px;font-weight:600;margin:18px 0 20px}
+#hopy-welcome .hw-values{display:flex;gap:10px}
+#hopy-welcome .hw-value{flex:1;background:#f3faf5;border:1px solid #d9ecdf;border-radius:16px;padding:14px 6px;font-size:13px;font-weight:700;color:#14532d}
+#hopy-welcome .hw-value span{display:block;font-size:24px;margin-bottom:6px}
+#hopy-welcome .hw-avatar{width:86px;height:86px;border-radius:50%;background:#1d6a35;color:#ffffff;font-size:38px;font-weight:800;line-height:86px;margin:-34px auto 14px;border:4px solid #ffffff;position:relative}
+#hopy-welcome .hw-active{color:#1d6a35;font-weight:700;font-size:15px;margin:0 0 6px}
+#hopy-welcome .hw-commune{color:#3d5a48;font-size:15px;margin:0 0 24px}
+#hopy-welcome .hw-switch{background:none;border:none;color:#5b7264;font-size:14px;text-decoration:underline;cursor:pointer;padding:10px;font-family:inherit}
+</style>
+<script>
+(function(){
+if(document.getElementById("hopy-welcome")){return;}
+if(/type=recovery/.test(location.hash)){return;}
+var session=null;
+try{session=JSON.parse(localStorage.getItem("hopy_session")||"null");}catch(e){session=null;}
+var hasSession=!!(session&&(session.access_token||session.refresh_token));
+var root=document.createElement("div");
+root.id="hopy-welcome";
+root.innerHTML=
+'<div class="hw-wrap">'+
+'<div class="hw-head"><img src="logo-hopy.png" alt="Hopy — Covoiturage Éco Citoyen"></div>'+
+'<div class="hw-body" id="hw-guest">'+
+'<h1>Bienvenue sur Hopy !</h1>'+
+'<p class="hw-sub">Le covoiturage citoyen, gratuit et éco-responsable, près de chez vous.</p>'+
+'<button type="button" class="hw-btn hw-primary" id="hw-signup">Je m’inscris<small>C’est gratuit, 30 secondes</small></button>'+
+'<button type="button" class="hw-btn hw-secondary" id="hw-login">Je me connecte<small>J’ai déjà un compte</small></button>'+
+'<div class="hw-reassure">Gratuit, sans engagement, sans aucun frais, pour toujours</div>'+
+'<div class="hw-values">'+
+'<div class="hw-value"><span>🤝</span>Citoyen</div>'+
+'<div class="hw-value"><span>🎁</span>Gratuit</div>'+
+'<div class="hw-value"><span>🌿</span>Éco-responsable</div>'+
+'</div></div>'+
+'<div class="hw-body" id="hw-user" style="display:none">'+
+'<div class="hw-avatar" id="hw-avatar">H</div>'+
+'<h1 id="hw-hello">Bon retour !</h1>'+
+'<p class="hw-active">● Compte actif — connecté sur cet appareil</p>'+
+'<p class="hw-commune" id="hw-commune" style="display:none"></p>'+
+'<button type="button" class="hw-btn hw-primary" id="hw-continue">Continuer avec mon compte</button>'+
+'<button type="button" class="hw-switch" id="hw-switch">Ce n’est pas moi ? Changer de compte</button>'+
+'</div></div>';
+document.body.appendChild(root);
+var guest=document.getElementById("hw-guest");
+var userBox=document.getElementById("hw-user");
+var wantEnter=false;
+function showGuest(){hasSession=false;guest.style.display="block";userBox.style.display="none";}
+function showUser(){guest.style.display="none";userBox.style.display="block";}
+function profileInfo(){
+var info={name:"",commune:""};
+try{if(typeof currentUser!=="undefined"&&currentUser){info.name=currentUser.name||"";info.commune=currentUser.commune||"";}}catch(e){}
+if(!info.name){try{var cache=JSON.parse(localStorage.getItem("hopyProfileCache")||"null");if(cache){info.name=cache.name||cache.pseudo||"";info.commune=info.commune||cache.commune||"";}}catch(e){}}
+return info;
+}
+function refresh(){
+var still=null;
+try{still=JSON.parse(localStorage.getItem("hopy_session")||"null");}catch(e){still=null;}
+if(hasSession&&!(still&&(still.access_token||still.refresh_token))){showGuest();return;}
+if(!hasSession){showGuest();return;}
+showUser();
+var info=profileInfo();
+if(info.name){
+document.getElementById("hw-hello").textContent="Bon retour, "+info.name+" !";
+document.getElementById("hw-avatar").textContent=info.name.charAt(0).toUpperCase();
+}
+var communeEl=document.getElementById("hw-commune");
+if(info.commune){communeEl.textContent="📍 "+info.commune;communeEl.style.display="block";}
+if(wantEnter&&typeof currentUser!=="undefined"&&currentUser){root.style.display="none";}
+}
+refresh();
+var timer=setInterval(refresh,300);
+setTimeout(function(){clearInterval(timer);refresh();},20000);
+document.getElementById("hw-signup").onclick=function(){
+root.style.display="none";
+var panel=document.getElementById("hopy-auth-panel");
+if(panel){panel.style.display="none";}
+var onboarding=document.getElementById("onboarding");
+if(onboarding){onboarding.style.display="flex"};
+if(typeof hopyObShow==="function"){hopyObShow(0);}
+};
+document.getElementById("hw-login").onclick=function(){
+root.style.display="none";
+if(typeof hopyShowAuth==="function"){hopyShowAuth("login");}
+};
+document.getElementById("hw-continue").onclick=function(){
+wantEnter=true;
+refresh();
+if(typeof currentUser!=="undefined"&&currentUser){root.style.display="none";}
+};
+document.getElementById("hw-switch").onclick=function(){
+var done=function(){
+try{localStorage.removeItem("hopy_session");}catch(e){}
+try{localStorage.removeItem("hopyProfileCache");}catch(e){}
+location.reload();
+};
+var token=session&&session.access_token;
+if(token&&typeof SUPABASE_URL!=="undefined"&&typeof SUPABASE_KEY!=="undefined"){
+var finished=false;
+var finish=function(){if(!finished){finished=true;done();}};
+setTimeout(finish,2500);
+fetch(SUPABASE_URL+"/auth/v1/logout",{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+token}}).then(finish).catch(finish);
+}else{done();}
+};
+})();
+</script>
