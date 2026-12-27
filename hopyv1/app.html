@@ -1202,16 +1202,17 @@
   }
 
   // ── SPLASH + INIT ────────────────────────────────────
-  window.onload = () => {
+  setTimeout(()=>document.getElementById('splash').classList.add('hide'),2500);
+  document.addEventListener('DOMContentLoaded', () => {
     setTimeout(async () => {
       document.getElementById('splash').classList.add('hide');
-      initMap();
+try { initMap(); } catch(e) {}
       await loadTrajets();
       renderHoppers();
       // Si déjà inscrit → passer directement à l'appli
       checkExistingUser();
     }, 1800);
-  };
+  });
 
   document.addEventListener('click', e => {
     if (!e.target.closest('.search-field')) {
